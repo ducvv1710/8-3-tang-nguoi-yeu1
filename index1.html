@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Thiên Thần Của Anh!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --bg-color: #ffc2d1;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-color);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Hiệu ứng mây bay giống video */
+        .background-clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/clouds.png');
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .wish-title {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(255, 77, 109, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Album lật trang 3D */
+        .album {
+            width: 320px;
+            height: 420px;
+            margin: 0 auto;
+            position: relative;
+            perspective: 1500px;
+            cursor: pointer;
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: left;
+            transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            background: white;
+        }
+
+        .page img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            backface-visibility: hidden;
+        }
+
+        /* Lời chúc hiện trên ảnh */
+        .text-on-page {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--primary-color);
+            padding: 15px 0;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        /* Trái tim bay lấp lánh */
+        .floating-heart {
+            position: fixed;
+            color: var(--primary-color);
+            pointer-events: none;
+            z-index: 999;
+            animation: moveHeart 4s linear infinite;
+        }
+
+        @keyframes moveHeart {
+            0% { transform: translateY(0) scale(0); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        p.guide {
+            color: #ff4d6d;
+            margin-top: 25px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="background-clouds"></div>
+
+<div class="container">
+    <h1 class="wish-title">Happy Women's Day</h1>
+    
+    <div class="album" id="album" onclick="flipPage()">
+        <div class="page" style="z-index: 5;">
+            <img src="bia.jpg" alt="Bìa">
+            <div class="text-on-page">Dành riêng cho em ❤️</div>
+        </div>
+
+        <div class="page" style="z-index: 4;">
+            <img src="anh1.jpg" alt="Ảnh 1">
+            <div class="text-on-page">Em là điều tuyệt vời nhất của anh!</div>
+        </div>
+
+        <div class="page" style="z-index: 3;">
+            <img src="anh2.jpg" alt="Ảnh 2">
+            <div class="text-on-page">Chúc công chúa luôn rạng rỡ 🌹</div>
+        </div>
+
+        <div class="page" style="z-index: 2;">
+            <img src="anh3.jpg" alt="Ảnh 3">
+            <div class="text-on-page">Mãi bên nhau em nhé! Yêu em ❤️</div>
+        </div>
+    </div>
+
+    <p class="guide">(Chạm vào ảnh để lật trang xem lời chúc nhé Như!)</p>
+</div>
+
+<audio id="bg-music" loop>
+    <source src="Ánh Nắng Của Anh.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let currentPage = 0;
+    const pages = document.querySelectorAll('.page');
+    const music = document.getElementById('bg-music');
+    
+    function flipPage() {
+        if (currentPage < pages.length - 1) {
+            pages[currentPage].classList.add('flipped');
+            currentPage++;
+            // Chơi nhạc ngay khi chạm vào
+            music.play().catch(e => console.log("Cần tương tác để phát nhạc"));
+        } else {
+            // Quay lại từ đầu
+            pages.forEach(page => page.classList.remove('flipped'));
+            currentPage = 0;
+        }
+    }
+
+    // Hiệu ứng trái tim rơi liên tục
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.bottom = '-5vh';
+        heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>
